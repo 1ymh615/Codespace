@@ -1,1 +1,185 @@
-# Codespace
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#11172b"><title>微积分大冒险</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#11172b;color:#f5f7ff;font:16px system-ui}main{max-width:950px;margin:auto;padding:14px}h1{font-size:clamp(27px,5vw,42px);margin:12px 0 4px;color:#83f5df}.sub,.hint{color:#b8c6e4;font-size:13px}.panel{background:#202c49;border:1px solid #53688f;border-radius:15px;padding:15px;margin:12px 0}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:10px 0}.stat{background:#111b32;border-radius:9px;padding:8px;text-align:center}.stat b{display:block;color:#ffdc76;font-size:20px}.stat span{font-size:11px;color:#b8c6e4}button{border:1px solid #8affeb;background:#78f2df;color:#102a32;border-radius:10px;padding:12px 15px;font-weight:800;font-size:15px;touch-action:manipulation}button.alt{background:#34496f;color:white;border-color:#617aa7}.hidden{display:none!important}#cv{width:100%;height:auto;display:block;aspect-ratio:900/440;background:#182747;border:3px solid #7184b3;border-radius:9px;image-rendering:pixelated;touch-action:none}.line{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#c9d7f2;font-size:13px}.bar{height:8px;background:#111a30;border-radius:10px;margin:8px 0;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#65e8d8,#ffe07c);width:0}.controls{display:flex;justify-content:space-between;gap:8px;margin-top:9px}.controls button{min-width:55px;min-height:50px;font-size:19px}.controls .wide{min-width:90px;font-size:14px}.eq{font:20px ui-monospace,monospace;color:#7cf7e5;background:#0e192d;text-align:center;padding:12px;border-radius:9px;margin:10px 0}.adjust{display:flex;align-items:center;justify-content:center;gap:16px;margin:12px}.adjust button{font-size:22px;min-width:50px}.adjust strong{font-size:30px;color:#ffdc76;min-width:65px;text-align:center}.feedback{min-height:38px;color:#c4d0e9;font-size:13px;margin-top:8px}.good{color:#91f4b0}.bad{color:#ff9cb3}.overlay{position:fixed;inset:0;background:#070b16df;display:flex;align-items:center;justify-content:center;padding:15px;z-index:4}.modal{max-width:500px;width:100%;background:#202c49;border:2px solid #7186b9;border-radius:16px;padding:18px}.tag{display:inline-block;background:#34496f;padding:3px 8px;border-radius:6px;font-size:12px;margin:2px}
+#clearFx{position:fixed;inset:0;z-index:8;display:none;pointer-events:none;align-items:center;justify-content:center;background:radial-gradient(circle,rgba(119,255,224,.28),rgba(7,11,22,.72));}
+#clearFx.show{display:flex;animation:clearFlash 1.35s ease both}
+#clearFx .banner{font-size:clamp(28px,8vw,54px);font-weight:900;color:#fff4a8;text-shadow:0 0 12px #62ffe0,0 4px 0 #315b72;text-align:center;animation:clearPop .65s cubic-bezier(.2,1.5,.4,1) both}
+#clearFx .banner small{display:block;font-size:16px;color:#9fffea;margin-top:12px;text-shadow:none}
+@keyframes clearFlash{0%{opacity:0}15%{opacity:1}75%{opacity:1}100%{opacity:0}}
+@keyframes clearPop{0%{transform:scale(.25) rotate(-8deg)}70%{transform:scale(1.12) rotate(2deg)}100%{transform:scale(1)}}
+.story-card{margin:18px 0;padding:16px;border:1px solid #d5b66a;border-radius:12px;background:linear-gradient(145deg,#3a3150,#202b47);color:#fff0c2;line-height:1.85;white-space:pre-line;text-align:left}
+.story-card h3{margin:0 0 8px;color:#ffe28b}
+.bonus-card{margin:18px 0;padding:16px;border:1px solid #78e9d4;border-radius:12px;background:linear-gradient(145deg,#173d4b,#202b47);color:#e7fffa;line-height:1.7;text-align:left}
+.bonus-card h3{margin:0 0 8px;color:#8fffe9}
+.bonus-card input{width:min(100%,230px);padding:12px;border:2px solid #78a4c9;border-radius:9px;background:#101a30;color:white;font-size:22px;text-align:center}
+.bonus-feedback{min-height:24px;margin:8px 0;color:#ffd58b}
+@media(max-width:520px){main{padding:9px}.panel{padding:11px}.stats{gap:4px}.stat{padding:6px}.stat b{font-size:17px}.stat span{font-size:10px}.controls button{min-width:49px;padding:9px}}
+</style>
+<main>
+<div class="line"><b style="color:#83f5df">◆ CALCULUS QUEST / 像素冒险</b><span>10 关 · 横版探索</span></div>
+<h1>微积分大冒险</h1><p class="sub">穿越函数森林、导数实验室、极限空间站与函数图像峡谷，完成十道逐步升级的数学挑战。</p>
+<section id="intro" class="panel">
+<span class="tag">平台跳跃</span><span class="tag">数学机关</span><span class="tag">像素世界</span>
+<h2>冒险任务</h2><p>使用方向键或屏幕按钮移动、跳跃。十个关卡各有不同平台路线。寻找中段窄平台上的终端，精准落地并站到侧边标记区，面向终端按 E /「互动」；解开数学机关后前往出口。</p>
+<div class="stats"><div class="stat"><b>10</b><span>关卡</span></div><div class="stat"><b>4</b><span>主题区域</span></div><div class="stat"><b>300</b><span>秒挑战</span></div><div class="stat"><b>100</b><span>每关能量</span></div></div>
+<p class="hint">电脑：← → 移动，空格/↑ 跳跃，E 互动。手机：使用屏幕按钮。掉出地图会损失生命。</p><button id="start">开始冒险</button>
+</section>
+<section id="game" class="hidden">
+<div class="stats"><div class="stat"><b id="lv">1/10</b><span>关卡</span></div><div class="stat"><b id="score">0</b><span>能量</span></div><div class="stat"><b id="time">300</b><span>剩余秒数</span></div><div class="stat"><b id="lives">♥♥♥</b><span>生命</span></div></div>
+<div class="line"><span id="region">函数森林</span><span id="objective">找到终端并开启出口</span></div><div class="bar"><i id="progress"></i></div>
+<canvas id="cv" width="900" height="440"></canvas>
+<div class="controls"><div><button id="left">◀</button> <button id="right">▶</button></div><div><button id="interact" class="alt wide">互动 E</button> <button id="jump">跳跃 ▲</button></div></div>
+<p class="hint">终端藏在出口前的中段平台上；必须跳上窄平台，在终端侧边的标记区停稳并面向终端才能互动。答错会损失生命与时间。</p>
+<div id="math" class="panel hidden"><h3 id="pTitle">数学机关</h3><div id="task"></div><div id="equation" class="eq"></div><div class="hint">独立完成推导后输入结果。错误答案会消耗生命与时间；每关最多尝试 3 次。</div><div class="adjust"><input id="answer" type="number" inputmode="decimal" placeholder="输入计算结果" style="width:190px;padding:13px;border-radius:9px;border:2px solid #7186b9;background:#101a30;color:#fff;font-size:22px;text-align:center"></div><button id="submit">提交解谜</button> <button id="close" class="alt">返回地图</button><div id="feedback" class="feedback">等待数学信号……</div></div>
+</section>
+<section id="result" class="panel hidden"><h2 id="resultTitle">冒险结束</h2><p id="resultText"></p><div id="bonusCard" class="bonus-card" style="display:none"><h3>🔐 隐藏彩蛋：积分遗迹的最后一道门</h3><p>十关挑战已经完成！答对这道基础定积分题，才能解锁牛顿与莱布尼兹的历史故事。</p><p><b>计算：</b> ∫₀² 2x dx = ?</p><input id="bonusAnswer" type="number" inputmode="decimal" placeholder="输入数值答案"><p id="bonusFeedback" class="bonus-feedback">提示：先求原函数，再代入上、下限。</p><button id="bonusSubmit">解锁历史彩蛋</button></div><div id="storyCard" class="story-card" style="display:none"><h3>📜 通关后的历史彩蛋：微积分发明权之争</h3><div id="historyStory"></div></div><div class="stats"><div class="stat"><b id="fs">0</b><span>总能量</span></div><div class="stat"><b id="ft">0</b><span>剩余秒数</span></div><div class="stat"><b id="fl">0/10</b><span>完成关卡</span></div><div class="stat"><b id="fh">0</b><span>剩余生命</span></div></div><button id="restart">重新冒险</button></section>
+</main>
+<div id="clearFx"><div class="banner">✦ 关卡完成 ✦<small>数学能量已收集 · 前往下一关</small></div></div>
+<div id="overlay" class="overlay hidden"><div class="modal"><h2 id="introTitle"></h2><p id="story"></p><div class="eq" id="introEq"></div><p id="introTask"></p><button id="enter">进入地图</button></div></div>
+<script>
+"use strict";
+const L=[
+["导数森林","瞬时变化率藤蔓","藤蔓的生长速度由函数在指定位置的导数决定。","若 f(x)=2x+1，求 f′(3)。","f′(x)=2　f′(3)=?",2,"一次函数的导数等于斜率，因此 f′(x)=2，任意位置的瞬时变化率都是 2。"],
+["函数森林","抛物线树洞","树洞门锁识别指定点的切线斜率。","若 f(x)=x²，求 x=2 处的导数值。","f′(x)=2x　f′(2)=?",4,"f′(x)=2x，代入 x=2，得到 4。"],
+["函数森林","三次藤桥","古树需要三次函数的瞬时变化率。","若 f(x)=x³，求 x=2 处的导数值。","f′(x)=3x²　f′(2)=?",12,"f′(x)=3x²，代入 x=2，得到 12。"],
+["导数实验室","切线发射台","发射台方向由切线斜率决定。","f(x)=3x²，求 x=1 处的导数值。","f′(x)=6x　f′(1)=?",6,"f′(x)=6x，代入 x=1，得到 6。"],
+["导数实验室","负斜率滑道","滑道向下倾斜，需要读取负变化率。","若 f(x)=−2x+4，它的导数是多少？","f′(x)=?",-2,"一次函数的导数等于 x 的系数，所以为 −2。"],
+["极限空间站","趋近坐标门","传送门读取 x 趋近指定位置时的函数值。","计算 lim x→3 x²。","limₓ→₃ x² = ?",9,"多项式连续，直接代入 x=3，极限为 9。"],
+["极限空间站","单位圆核心","单位圆核心只在重要极限读数正确时启动。","x 使用弧度制，计算 lim x→0 (sin x)/x。","limₓ→₀ sin x / x = ?",1,"这是重要极限，弧度制下结果为 1。"],
+["函数图像峡谷","极值识别观测台","观察函数图像上升后转为下降的位置，识别局部极大值点。","已知 f′(x) 在 x<1 时为正、x>1 时为负。函数在 x=1 处取得什么类型的极值？若用 1 表示该点横坐标，输入它的 x 值。","f′：+ → −，极大值点 x=?",1,"导数由正变负，表示函数先递增后递减，因此 x=1 是局部极大值点。"],
+["导数实验室","驻点能量门","能量门在函数图像切线水平时开启。","若 f′(x)=2x−4，求驻点对应的 x 值。","令 f′(x)=0：2x−4=0，x=?",2,"驻点满足 f′(x)=0，因此 2x−4=0，解得 x=2。"],
+["最终核心","世界修复者","最终核心检测运动、导数与瞬时速度。","位移 s(t)=t²，求 t=3 时的瞬时速度。","v(t)=s′(t)=2t　v(3)=?",6,"速度是位移对时间的导数，v(t)=2t，因此 v(3)=6。"]
+];
+const cv=document.querySelector("#cv"),c=cv.getContext("2d"),W=900,H=440;
+let n=0,score=0,time=300,lives=3,done=0,target=0,val=0,opened=false,unlocked=false,running=false,stamp=0,raf=0;
+let terminalX=750, terminalY=300, terminalPlatformY=390, terminalPlatformIndex=1, attempts=0, levelTransition=false;
+let p={x:45,y:340,w:25,h:34,vx:0,vy:0,ground:false,face:1,blink:0},keys={l:false,r:false};
+const $=id=>document.getElementById(id);
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const plats=[[[0,390,900,50],[110,335,95,16],[245,285,95,16],[390,330,100,16],[545,260,105,16],[700,315,100,16]],[[0,390,900,50],[80,320,110,16],[235,350,90,16],[355,285,100,16],[505,235,95,16],[665,300,110,16]],[[0,390,900,50],[145,350,95,16],[175,275,90,16],[365,315,110,16],[510,245,90,16],[690,335,100,16]],[[0,390,900,50],[90,350,100,16],[255,300,90,16],[410,345,90,16],[535,275,100,16],[710,325,100,16]],[[0,390,900,50],[120,300,100,16],[270,245,100,16],[415,305,100,16],[565,235,100,16],[720,300,95,16]],[[0,390,900,50],[70,345,95,16],[210,285,100,16],[350,225,100,16],[495,290,100,16],[650,345,100,16]],[[0,390,900,50],[110,300,100,16],[260,340,90,16],[390,275,100,16],[535,215,100,16],[700,295,95,16]],[[0,390,900,50],[80,350,100,16],[220,305,100,16],[365,255,100,16],[510,305,100,16],[670,250,110,16]],[[0,390,900,50],[130,340,90,16],[250,270,90,16],[385,325,100,16],[525,250,100,16],[690,310,95,16]],[[0,390,900,50],[75,320,100,16],[225,250,100,16],[385,300,100,16],[545,230,100,16],[710,300,95,16]]];
+function hud(){$("lv").textContent=(n+1)+"/10";$("score").textContent=score;$("time").textContent=time;$("lives").textContent="♥".repeat(lives)+"♡".repeat(3-lives);$("progress").style.width=(done/10*100)+"%"}
+function begin(){n=0;score=0;time=300;lives=3;done=0;levelTransition=false;$("storyCard").style.display="none";running=true;$("intro").classList.add("hidden");$("result").classList.add("hidden");$("game").classList.remove("hidden");clearInterval(window.timer);window.timer=setInterval(()=>{if(running&&!opened){time--;hud();if(time<=0)finish(false)}},1000);load();stamp=performance.now();cancelAnimationFrame(raf);loop(stamp)}
+function load(){opened=false;unlocked=false;levelTransition=false;attempts=0;
+ let route=plats[n];
+ // 终端固定放在本关最高的浮空平台（y 越小，平台越高），不再按固定序号选平台。
+ terminalPlatformIndex=1;
+ for(let i=2;i<route.length;i++){
+   if(route[i][1]<route[terminalPlatformIndex][1]) terminalPlatformIndex=i;
+ }
+ const perch=route[terminalPlatformIndex];
+ // 终端图案、平台和互动判定共用同一坐标锚点；不改动平台本身。
+ terminalX=perch[0]+perch[2]/2;
+ terminalPlatformY=perch[1];
+ terminalY=perch[1]-54;
+ p={x:45,y:340,w:25,h:34,vx:0,vy:0,ground:false,face:1,blink:0};$("math").classList.add("hidden");$("submit").disabled=false;$("submit").textContent="提交解谜";$("region").textContent=L[n][0]+" · "+L[n][1];$("objective").textContent="登上本关最高的平台，靠近终端并面向它互动";hud();$("introTitle").textContent="第 "+(n+1)+" 关 · "+L[n][1];$("story").textContent=L[n][2];$("introEq").textContent=L[n][4];$("introTask").textContent="任务："+L[n][3];$("overlay").classList.remove("hidden")}
+function enter(){$("overlay").classList.add("hidden")}
+function terminalStatus(){
+ const playerCenter=p.x+p.w/2;
+ const delta=terminalX-playerCenter;
+ const horizontalGap=Math.abs(delta);
+ const standingOnHighestPlatform=p.ground && Math.abs((p.y+p.h)-terminalPlatformY)<2;
+ if(!standingOnHighestPlatform) return "platform";
+ if(horizontalGap>62) return "closer";
+ if(horizontalGap<22) return "side";
+ if(p.face!==Math.sign(delta)) return "face";
+ return "ready";
+}
+function terminal(){
+ if(!running||opened||unlocked)return;
+ const status=terminalStatus();
+ if(status==="platform"){
+  $("objective").textContent="先登上本关最高平台，再靠近终端！";
+  return;
+ }
+ if(status==="closer"){
+  $("objective").textContent="已到达最高平台，继续走到终端旁边！";
+  return;
+ }
+ if(status==="side"){
+  $("objective").textContent="请站在终端侧边，不要与终端重叠！";
+  return;
+ }
+ if(status==="face"){
+  $("objective").textContent="要面向终端！转向终端后再按互动键。";
+  return;
+ }
+ opened=true;val=0;attempts=0;target=L[n][5];$("answer").value="";$("math").classList.remove("hidden");$("answer").focus();$("pTitle").textContent="数学机关 · "+L[n][1];$("task").textContent=L[n][3];$("equation").textContent="目标：求出正确结果，输入后提交。";$("feedback").textContent="请独立推导后输入数值答案。";$("feedback").className="feedback"}
+function submit(){
+ if(!opened)return;
+ const raw=$("answer").value.trim();
+ if(raw===""){$("feedback").textContent="请先输入答案。";$("feedback").className="feedback bad";return}
+ const parsed=Number(raw);
+ if(!Number.isFinite(parsed)){$("feedback").textContent="请输入有效数字。";return}
+ val=parsed;
+ if(Math.abs(val-target)<1e-9){score+=100;done++;unlocked=true;$("feedback").textContent="能量匹配成功！"+L[n][6];$("feedback").className="feedback good";$("objective").textContent="出口已开启！走到最右侧传送门";$("submit").disabled=true;$("submit").textContent="已解锁" }else{attempts++;time=Math.max(0,time-8);lives--;hud();
+ $("feedback").textContent="推导结果不匹配。已消耗 1 颗生命与 8 秒（"+attempts+"/3 次尝试）。";$("feedback").className="feedback bad";
+ if(lives<=0||time<=0||attempts>=3){opened=false;$("math").classList.add("hidden");if(lives<=0||time<=0)finish(false);else{$("objective").textContent="机关过载！重新靠近终端可再次尝试。";unlocked=false}}
+ }}
+function levelClear(){
+ if(levelTransition||!running)return;
+ levelTransition=true;
+ keys.l=false;keys.r=false;
+ const fx=$("clearFx");fx.classList.remove("show");void fx.offsetWidth;fx.classList.add("show");
+ score+=50;hud();
+ setTimeout(()=>{
+  fx.classList.remove("show");
+  if(n===9){finish(true);return}
+  n++;load();stamp=performance.now();
+ },1350);
+}
+function finish(won){
+ if(!running)return;running=false;levelTransition=false;clearInterval(window.timer);cancelAnimationFrame(raf);
+ $("clearFx").classList.remove("show");$("game").classList.add("hidden");$("overlay").classList.add("hidden");$("result").classList.remove("hidden");
+ $("fs").textContent=score;$("ft").textContent=time;$("fl").textContent=done+"/10";$("fh").textContent=lives;
+ $("resultTitle").textContent=won?"十关挑战完成！":"冒险暂时结束";
+ $("resultText").textContent=won?"你完成全部十关！再解开一道基础定积分题，就能阅读隐藏历史彩蛋。":"本次完成 "+done+" 关。复习知识点后再次出发吧。";
+ $("bonusCard").style.display=won?"block":"none";
+ $("storyCard").style.display="none";
+ $("bonusAnswer").value="";$("bonusFeedback").textContent="提示：先求原函数，再代入上、下限。";
+ if(won)$("historyStory").textContent="当年牛顿和莱布尼兹争微积分的发明权时，还在皇家学会专门成立了一个委员会来调查。\n要知道，那个时候牛顿已经是皇家学会的会长了。那份最后认定牛顿才是微积分第一发明人的调查报告，还是牛顿自己动笔起草的。甚至报告发表以后，学会的会刊上还登出一篇匿名的书评，盛赞这份报告公正客观。额……当然书评的作者还是牛顿。\n他自己当裁判，自己写判决书，最后还匿名给自己的判决书打了个五星好评。";
+}
+function unlockHistoryStory(){
+ const raw=$("bonusAnswer").value.trim();
+ if(raw===""){$("bonusFeedback").textContent="请先输入计算结果。";return}
+ const answer=Number(raw);
+ if(!Number.isFinite(answer)){$("bonusFeedback").textContent="请输入有效数字。";return}
+ if(Math.abs(answer-4)<1e-9){
+  $("bonusFeedback").textContent="正确！原函数为 x²，F(2)−F(0)=4。历史彩蛋已解锁。";
+  $("bonusCard").style.display="none";
+  $("storyCard").style.display="block";
+ }else{
+  $("bonusFeedback").textContent="还不正确。试试先求 2x 的原函数，再计算 F(2)−F(0)。";
+ }
+}
+function rect(x,y,w,h,col){c.fillStyle=col;c.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
+function draw(){
+ let area=n<5?0:n<10?1:n<15?2:n<19?3:4,sky=["#172c43","#241c3d","#111e3d","#30203e","#291b39"][area],mount=["#244a58","#50375d","#283f70","#5a3b66","#74405e"][area],accent=["#63d6b3","#ffb86b","#7be7ff","#ffd76a","#ffdd78"][area];
+ rect(0,0,W,H,sky);
+ for(let i=0;i<60;i++){let x=(i*137+n*31)%W,y=(i*67)%245;rect(x,y,3,3,i%3? "#7184b3":accent)}
+ for(let i=0;i<9;i++){let x=i*120-20;rect(x,275,90,90,mount);rect(x+20,250,50,25,mount);rect(x+38,235,18,15,mount)}
+ let ps=plats[n];ps.forEach(a=>{rect(...a,"#594a65");rect(a[0],a[1],a[2],7,accent);for(let x=a[0]+8;x<a[0]+a[2]-5;x+=22)rect(x,a[1]+12,9,4,"#89728a")});
+ rect(terminalX-21,terminalY+16,42,54,"#263451");rect(terminalX-16,terminalY+6,32,12,accent);rect(terminalX-10,terminalY+23,20,19,"#9affed");c.fillStyle=accent;c.font="bold 15px monospace";c.fillText("∑",terminalX-6,terminalY);
+ rect(832,302,48,88,unlocked?"#73ffe5":"#45506d");rect(840,310,32,72,unlocked?"#c4fff4":"#27324c");if(unlocked){rect(847,318,18,56,"#fff2a8");c.fillStyle="#fff";c.fillText("GO",842,296)}else{c.fillStyle="#aeb9d2";c.fillText("LOCK",837,296)}
+ for(let i=0;i<4;i++){let x=95+i*150,y=300-(i%2)*35;rect(x,y,10,10,"#9cf7ff");rect(x+3,y-5,4,5,"#fff")}
+ if(p.blink<=0||Math.floor(p.blink*10)%2===0){let x=p.x,y=p.y;rect(x+5,y,15,10,"#f5c99b");rect(x+3,y+8,19,14,"#f4d34e");rect(x+4,y+22,7,11,"#70b9ff");rect(x+14,y+22,7,11,"#70b9ff");rect(x+(p.face>0?16:3),y+3,4,4,"#20253e");rect(x+2,y+7,5,4,"#6c3c56")}
+ if(!unlocked && p.ground && Math.abs((p.y+p.h)-terminalPlatformY)<2 && Math.abs(p.x+p.w/2-terminalX)<=62 && Math.abs(p.x+p.w/2-terminalX)>=22){
+  const prompt=terminalStatus()==="face" ? "要面向终端" : "按 E 互动";
+  c.fillStyle=prompt==="要面向终端"?"#ffd76a":"#ffffff";
+  c.font="bold 15px sans-serif";
+  c.fillText(prompt,terminalX-(prompt.length*8),terminalY-14);
+ }
+}
+function update(dt){if(!running||opened||levelTransition||!$("overlay").classList.contains("hidden"))return;let old=p.y;p.vx=(keys.r?230:0)-(keys.l?230:0);if(p.vx)p.face=Math.sign(p.vx);p.x=clamp(p.x+p.vx*dt,0,W-p.w);p.vy+=1050*dt;p.y+=p.vy*dt;p.ground=false;
+ for(let a of plats[n])if(p.vy>=0&&old+p.h<=a[1]+8&&p.y+p.h>=a[1]&&p.x+p.w>a[0]&&p.x<a[0]+a[2]){p.y=a[1]-p.h;p.vy=0;p.ground=true}
+ if(p.y>H+40){lives--;if(lives<=0){hud();finish(false);return}p.x=40;p.y=300;p.vy=0;p.blink=1.5;hud()}
+ if(p.blink>0)p.blink-=dt;if(unlocked&&p.x>W-65){levelClear()}
+}
+function loop(now){if(!running)return;let dt=Math.min(.035,(now-stamp)/1000||0);stamp=now;update(dt);draw();raf=requestAnimationFrame(loop)}
+function jump(){if(running&&!opened&&p.ground){p.vy=-445;p.ground=false}}
+function hold(id,k){let el=$(id);el.addEventListener("pointerdown",e=>{e.preventDefault();keys[k]=true});["pointerup","pointercancel","pointerleave"].forEach(ev=>el.addEventListener(ev,()=>keys[k]=false))}
+hold("left","l");hold("right","r");$("jump").addEventListener("pointerdown",e=>{e.preventDefault();jump()});$("interact").onclick=terminal;$("enter").onclick=enter;$("submit").onclick=submit;$("close").onclick=()=>{opened=false;$("math").classList.add("hidden")};$("start").onclick=begin;$("restart").onclick=begin;$("bonusSubmit").onclick=unlockHistoryStory;$("bonusAnswer").addEventListener("keydown",e=>{if(e.key==="Enter")unlockHistoryStory()});
+window.addEventListener("keydown",e=>{if(["ArrowLeft","ArrowRight","ArrowUp"," "].includes(e.key))e.preventDefault();if(e.key==="ArrowLeft"||e.key==="a")keys.l=true;if(e.key==="ArrowRight"||e.key==="d")keys.r=true;if(["ArrowUp"," ","w"].includes(e.key)&&!e.repeat)jump();if(e.key.toLowerCase()==="e")terminal();if(e.key==="Enter"&&opened)submit();if(e.key==="Escape"&&opened){opened=false;$("math").classList.add("hidden")}});
+window.addEventListener("keyup",e=>{if(e.key==="ArrowLeft"||e.key==="a")keys.l=false;if(e.key==="ArrowRight"||e.key==="d")keys.r=false});
+cv.addEventListener("pointerdown",e=>{if(!running||opened)return;let x=(e.clientX-cv.getBoundingClientRect().left)/cv.getBoundingClientRect().width*W;if(x<380)keys.l=true;else if(x<650)keys.r=true;else jump();setTimeout(()=>{keys.l=false;keys.r=false},180)});
+</script></main></html>
